@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pxa-drm-server"
-version = "0.1.0"
+version = "0.133.0"
 description = "파일 암복호화 API 서버 — domain_core 세 함수만 구현하면 되는 FastAPI 기반 DRM 서버 (pxa-common)"
 readme = { file = "README.md", content-type = "text/markdown" }
 requires-python = ">=3.10"
