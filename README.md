@@ -1,6 +1,6 @@
 # pxa-drm-server
 
-파일 **암복호화 API 서버**. `pxa-common==0.1.1` 위에 `fastapi==0.128.0` 으로 만들었다.
+파일 **암복호화 API 서버**. `pxa-common==0.133.0` 위에 `fastapi==0.133.0`, `starlette==1.3.1` 로 만들었다.
 
 개발자는 **`domain_core.py` 에 세 함수만 구현**하면 된다.
 REST API, 로깅, 에러 처리, 표준 응답 포맷, 오브젝트 스토리지 입출력,
@@ -267,6 +267,9 @@ twine upload dist/*                          # PyPI 업로드
 - 버전은 `pyproject.toml` 의 `project.version` 한 곳에서 관리한다.
   `pxa_drm_server.__version__` 은 설치된 패키지 메타데이터에서 읽으므로 따로 고칠 필요가 없다
   (`tests/test_packaging.py` 가 둘이 어긋나지 않는지 검사한다).
+- `pxa-common` 은 0.133.0 부터 버전이 지원하는 fastapi 버전과 같고 `fastapi`, `starlette` 를 `==` 로
+  고정한다. 그래서 `fastapi` / `starlette` 를 올릴 때는 **`pxa-common` 도 같은 번호로 함께** 올려야 하며
+  (`pyproject.toml`, `requirements.txt` 세 줄을 같이 수정), 따로 올리면 설치 시 resolver 가 충돌로 거부한다.
 - PyPI 는 같은 버전을 다시 올릴 수 없다. 올린 뒤 고칠 것이 생기면 `0.1.1` 로 올려서 배포한다.
 - 인증은 API 토큰을 쓴다(`~/.pypirc` 또는 `TWINE_USERNAME=__token__`, `TWINE_PASSWORD=pypi-...`).
 - `domain_core.py` 와 `config/config.yaml` 은 패키지에 직접 담기지 않고
